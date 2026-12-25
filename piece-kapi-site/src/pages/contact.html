@@ -1,0 +1,33 @@
+<!--meta {"title":"聯絡我們｜Piece kapi 匹斯咖啡","desc":"聯絡 Piece kapi 匹斯咖啡：官方 LINE、Instagram、Facebook 與商業合作聯絡表單。","nav":"contact"}-->
+<div class="wrap">
+  <header class="page-hero">
+    <span class="label">Contact</span>
+    <h1>聯絡我們</h1>
+    <p>訂購、門市與一般問題，歡迎透過官方 LINE 聯絡；商業合作請填寫下方表單。</p>
+  </header>
+  <div class="social">
+    <a data-social="line" target="_blank" rel="noopener">官方 LINE</a>
+    <a data-social="instagram" target="_blank" rel="noopener">Instagram</a>
+    <a data-social="facebook" target="_blank" rel="noopener">Facebook</a>
+  </div>
+</div>
+
+<section class="section" aria-labelledby="biz-form">
+  <div class="wrap cols">
+    <div class="c-a"><span class="label">Business</span><h2 id="biz-form" style="font-size:clamp(1.6rem,3vw,2.2rem);font-weight:300;margin-top:16px">商業合作聯絡</h2><p class="muted" style="margin-top:16px">品牌合作、企業禮贈、活動與供豆洽詢。咖啡店供豆也可以直接<a href="wholesale.html#apply">申請試豆</a>。</p></div>
+    <div class="c-b">
+      <form class="form" name="contact" method="POST" data-netlify="true" netlify-honeypot="company_website" data-success="訊息已送出，我們會盡快回覆你。">
+        <input type="hidden" name="form-name" value="contact">
+        <p class="sr-only"><label>請勿填寫 <input name="company_website"></label></p>
+        <div class="field"><label for="k-name">姓名<span class="req">*</span></label><input id="k-name" name="name" required autocomplete="name"></div>
+        <div class="field"><label for="k-org">公司／單位</label><input id="k-org" name="organization" autocomplete="organization"></div>
+        <div class="field"><label for="k-phone">電話</label><input id="k-phone" name="phone" type="tel" autocomplete="tel"></div>
+        <div class="field"><label for="k-email">Email<span class="req">*</span></label><input id="k-email" name="email" type="email" required autocomplete="email"></div>
+        <div class="field full"><label for="k-topic">合作類型</label><select id="k-topic" name="topic"><option>企業禮贈／禮盒</option><option>商業供豆</option><option>品牌合作</option><option>活動邀約</option><option>其他</option></select></div>
+        <div class="field full"><label for="k-msg">內容<span class="req">*</span></label><textarea id="k-msg" name="message" required></textarea></div>
+        <div class="full"><button class="btn" type="submit">送出</button></div>
+        <p class="form-status" role="status"></p>
+      </form>
+    </div>
+  </div>
+</section>

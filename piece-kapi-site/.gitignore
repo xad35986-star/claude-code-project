@@ -1,0 +1,4 @@
+dist/
+preview-index.html
+__pycache__/
+.DS_Store

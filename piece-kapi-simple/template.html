@@ -1,0 +1,301 @@
+<title>Piece kapi 豆單</title>
+<meta name="claude:search" content="匹斯咖啡 Piece kapi 的每月豆單與線上訂購頁。可瀏覽單品、常態豆單、特調、台灣豆、耳掛與禮盒，加入購物車後填寫收件資訊，經由官方 LINE 下單。米白底色搭配藍色點綴的簡潔菜單版面。">
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Piece kapi 匹斯咖啡本月豆單，線上選購後透過官方 LINE 下單。">
+<link rel="icon" href="data:image/svg+xml,{{favicon}}">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,600&family=Noto+Sans+TC:wght@400;500;700&display=swap">
+<style>
+/* Layout: 一張可以直接點選的豆單 — 單欄清單，底部固定購物列，結帳在同頁展開 */
+:root{
+  color-scheme:light;
+  --paper:#f7f3ec; --cream:#efe6d6; --white:#fffdf9;
+  --ink:#2d2a27; --ink-2:#4a4540; --muted:#6f675f; --line:#dcd2c2;
+  --brown:#7a5a40; --blue:#3c9ace; --blue-deep:#1f6f9f; --line-green:#06c755;
+  --f-en:"Bricolage Grotesque","Noto Sans TC",system-ui,sans-serif;
+  --f-zh:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--f-zh);font-size:16px;line-height:1.7;-webkit-font-smoothing:antialiased;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-bottom:calc(96px + env(safe-area-inset-bottom,0px))}
+.wrap{max-width:760px;margin:0 auto}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.en{font-family:var(--f-en)}
+h1,h2,h3{margin:0;font-weight:500;text-wrap:balance}
+p{margin:0}
+
+header{padding-block:32px 24px;display:flex;justify-content:space-between;align-items:flex-end;gap:16px;border-bottom:1px solid var(--ink)}
+.logo{width:120px}
+.logo svg{display:block;width:100%;height:auto}
+.title{text-align:right}
+.title .lbl{font-family:var(--f-en);font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;color:var(--brown)}
+.title h1{font-size:1.5rem;letter-spacing:.08em}
+.info{padding:16px 0;border-bottom:1px solid var(--line);display:grid;gap:4px;font-size:.88rem;color:var(--ink-2)}
+.info b{font-weight:500;color:var(--ink)}
+
+.group{margin-top:32px}
+.group h2{display:flex;justify-content:space-between;align-items:baseline;font-size:1.05rem;letter-spacing:.12em;padding-bottom:10px;border-bottom:1px solid var(--ink)}
+.group h2 small{font-family:var(--f-en);font-size:.7rem;letter-spacing:.18em;color:var(--brown);font-weight:500;text-transform:uppercase}
+.item{display:grid;grid-template-columns:28px 1fr auto;gap:4px 12px;padding:16px 0;border-bottom:1px solid var(--line);align-items:start}
+.code{font-family:var(--f-en);font-weight:600;font-size:.85rem;color:var(--blue-deep);padding-top:2px}
+.body{min-width:0;display:grid;gap:3px}
+.name{font-weight:500;line-height:1.5}
+.name small{display:block;font-size:.78rem;color:var(--brown);letter-spacing:.06em;font-weight:400}
+.meta{font-size:.82rem;color:var(--muted)}
+.flv{display:flex;flex-wrap:wrap;gap:5px;margin-top:4px}
+.flv span{font-size:.76rem;padding:0 9px;border:1px solid var(--line);border-radius:999px;background:var(--white)}
+.right{display:flex;flex-direction:column;align-items:flex-end;gap:8px}
+.price{font-family:var(--f-en);font-weight:500;font-variant-numeric:tabular-nums;white-space:nowrap}
+.price small{font-family:var(--f-zh);font-size:.72rem;color:var(--muted);font-weight:400;margin-left:2px}
+.dp{font-size:.76rem;color:var(--blue-deep);white-space:nowrap;margin-top:-6px}
+.dp b{font-family:var(--f-en);font-weight:500}
+.step{display:inline-flex;align-items:center;border:1px solid var(--ink);height:36px}
+.step button{width:36px;height:100%;border:0;background:transparent;font-size:1.1rem;line-height:1}
+.step output{min-width:26px;text-align:center;font-family:var(--f-en);font-weight:600}
+.add{height:36px;padding:0 16px;border:1px solid var(--ink);background:transparent;font-size:.85rem;letter-spacing:.08em}
+.add:hover{background:var(--ink);color:var(--white)}
+
+/* drip wholesale */
+.ws{margin:16px 0 4px;background:var(--white);border:1px solid var(--line);padding:16px 18px}
+.ws-h{font-weight:500;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:4px 12px}
+.ws-h span{font-size:.78rem;color:var(--muted);font-weight:400}
+.ws table{width:100%;border-collapse:collapse;margin-top:10px;font-variant-numeric:tabular-nums}
+.ws th{font-size:.75rem;font-weight:400;color:var(--brown);letter-spacing:.08em;text-align:left;padding:0 0 6px;border-bottom:1px solid var(--ink)}
+.ws th:last-child,.ws td:last-child{text-align:right}
+.ws td{padding:8px 0;border-bottom:1px solid var(--line);font-size:.92rem}
+.ws td:last-child{font-family:var(--f-en);font-weight:500}
+.ws-n{margin-top:10px;font-size:.8rem;color:var(--muted)}
+/* bottom bar */
+.bar{position:fixed;left:0;right:0;bottom:0;z-index:20;background:var(--ink);color:var(--white);
+  padding:12px max(16px,env(safe-area-inset-right,0px)) calc(12px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px))}
+.bar .in{max-width:760px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.bar .sum{display:grid;line-height:1.35}
+.bar .sum b{font-family:var(--f-en);font-weight:500;font-size:1.15rem}
+.bar .sum span{font-size:.78rem;opacity:.8}
+.bar button{height:46px;padding:0 26px;border:0;background:var(--white);color:var(--ink);font-weight:500;letter-spacing:.1em}
+.bar button[disabled]{opacity:.4;cursor:not-allowed}
+
+/* checkout sheet */
+.sheet{position:fixed;inset:0;z-index:30;display:flex;align-items:flex-end;justify-content:center;background:rgba(45,42,39,.45)}
+.panel{background:var(--paper);width:100%;max-width:760px;max-height:92vh;overflow:auto;
+  padding:20px max(20px,env(safe-area-inset-right,0px)) calc(24px + env(safe-area-inset-bottom,0px)) max(20px,env(safe-area-inset-left,0px))}
+.panel-h{display:flex;justify-content:space-between;align-items:center;padding-bottom:12px;border-bottom:1px solid var(--ink);margin-bottom:8px}
+.panel-h h2{font-size:1.2rem;letter-spacing:.1em}
+.close{border:0;background:none;font-size:.9rem;text-decoration:underline;padding:8px 0}
+.line{display:grid;grid-template-columns:1fr auto;gap:2px 12px;padding:12px 0;border-bottom:1px solid var(--line);align-items:center}
+.line .ln{font-size:.95rem;min-width:0}
+.line .ln small{display:block;color:var(--muted);font-size:.78rem}
+.line .lr{display:flex;align-items:center;gap:12px}
+.rows{display:grid;gap:8px;padding:16px 0;border-bottom:1px solid var(--line)}
+.row{display:flex;justify-content:space-between;font-variant-numeric:tabular-nums;font-size:.95rem}
+.row .v{font-family:var(--f-en);font-weight:500}
+.row.hl{color:var(--blue-deep)}
+.row.total{font-size:1.15rem;font-weight:500;padding-top:8px;border-top:1px solid var(--ink)}
+.tip{font-size:.8rem;color:var(--muted)}
+.fs{border:0;margin:16px 0 0;padding:0}
+.fs legend{font-size:.85rem;color:var(--ink-2);margin-bottom:8px;letter-spacing:.06em}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.opt{display:flex;align-items:center;gap:8px;padding:12px;border:1px solid var(--line);background:var(--white);cursor:pointer;font-size:.92rem}
+.opt:has(input:checked){border-color:var(--ink)}
+.opt input{accent-color:var(--ink);margin:0}
+.opt .fee{margin-left:auto;font-family:var(--f-en);color:var(--muted)}
+.fields{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px}
+.fld{display:grid;gap:6px;min-width:0}
+.fld.full{grid-column:1/-1}
+.fld label{font-size:.85rem;color:var(--ink-2)}
+.fld label i{font-style:normal;color:#b5473a;margin-left:2px}
+.fld input{font:inherit;width:100%;min-width:0;height:44px;border:1px solid var(--line);background:var(--white);padding:0 12px}
+.fld input:focus{outline:2px solid var(--blue);outline-offset:-1px}
+.fld.bad input{border-color:#b5473a}
+.fld .hint{font-size:.76rem;color:var(--muted)}
+.fld.bad .hint{color:#b5473a}
+.err{margin-top:12px;font-size:.85rem;color:#b5473a}
+.note{margin-top:16px;display:grid;gap:8px}
+.note label{font-size:.85rem;color:var(--ink-2)}
+.note textarea{font:inherit;border:1px solid var(--line);background:var(--white);padding:10px 12px;min-height:72px;resize:vertical}
+.go{display:flex;align-items:center;justify-content:center;gap:10px;margin-top:20px;height:52px;background:var(--line-green);color:#fff;text-decoration:none;font-weight:700;letter-spacing:.08em}
+.copy{width:100%;margin-top:10px;height:46px;border:1px solid var(--ink);background:transparent;letter-spacing:.08em}
+.help{margin-top:12px;font-size:.8rem;color:var(--muted)}
+.status{margin-top:10px;font-size:.85rem;color:var(--blue-deep)}
+#ordertext{width:100%;margin-top:10px;font:inherit;font-size:.85rem;border:1px solid var(--line);padding:10px;min-height:160px}
+footer{margin-top:48px;padding-top:20px;border-top:1px solid var(--line);font-size:.8rem;color:var(--muted);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+@media (max-width:420px){.opts,.fields{grid-template-columns:1fr}.add{padding:0 12px}}
+</style>
+
+<div class="wrap">
+  <header>
+    <div class="logo" role="img" aria-label="Piece kapi 匹斯咖啡">{{logo}}</div>
+    <div class="title"><p class="lbl" id="month"></p><h1>本月豆單</h1></div>
+  </header>
+  <div class="info">
+    <p><b>多件優惠</b>　熟豆與配方豆合併計算，三件 8 折、五件 7 折（耳掛與禮盒不適用）</p>
+    <p><b>下單方式</b>　官方 LINE <span class="en">@809cjzvh</span> 專人服務</p>
+    <p><b>耳掛批發</b>　$50 耳掛大量訂購享批發價、$80 耳掛 20 入任選 $1,000，口味可自選搭配，詳見下方「濾掛」區</p>
+    <p><b>配送</b>　7-11 店到店貨到付款 $38、郵局宅配 $80，消費滿 $2,000 免運費（運費直接從總金額扣除）</p>
+  </div>
+  <main id="list"></main>
+  <footer><span>© <span class="en">Piece kapi</span> 匹斯咖啡．台南</span><span class="en">Story / Piece of your day.</span></footer>
+</div>
+
+<div class="bar" role="region" aria-label="購物車">
+  <div class="in">
+    <div class="sum"><b id="bar-total">$0</b><span id="bar-count">尚未選購</span></div>
+    <button type="button" id="open" disabled>結帳</button>
+  </div>
+</div>
+
+<div class="sheet" id="sheet" hidden role="dialog" aria-modal="true" aria-labelledby="sheet-title">
+  <div class="panel">
+    <div class="panel-h"><h2 id="sheet-title">確認訂單</h2><button class="close" type="button" id="close">繼續選購</button></div>
+    <div id="lines"></div>
+    <div class="rows" id="rows"></div>
+    <fieldset class="fs"><legend>配送方式</legend>
+      <div class="opts">
+        <label class="opt"><input type="radio" name="ship" value="7-11 店到店（貨到付款）" data-fee="38" data-kind="711" checked> 7-11 店到店（貨到付款）<span class="fee">$38</span></label>
+        <label class="opt"><input type="radio" name="ship" value="郵局宅配" data-fee="80" data-kind="post"> 郵局宅配<span class="fee">$80</span></label>
+      </div>
+    </fieldset>
+    <fieldset class="fs"><legend>收件資訊</legend>
+      <div class="fields">
+        <div class="fld"><label for="f-name">姓名<i>*</i></label><input id="f-name" autocomplete="name" required></div>
+        <div class="fld"><label for="f-tel">電話<i>*</i></label><input id="f-tel" type="tel" inputmode="tel" autocomplete="tel" required></div>
+        <div class="fld full" id="w-store"><label for="f-store">取件門市<i>*</i></label><input id="f-store" placeholder="例如：成功門市（店號 123456）"><span class="hint">請填 7-11 門市名稱或店號</span></div>
+        <div class="fld full" id="w-addr" hidden><label for="f-addr">收件地址<i>*</i></label><input id="f-addr" autocomplete="street-address" placeholder="含郵遞區號、縣市、路名門牌"></div>
+      </div>
+    </fieldset>
+    <div class="note"><label for="memo">備註（選填）</label><textarea id="memo" placeholder="例如：希望收到的日期"></textarea></div>
+    <p class="err" id="err" role="alert" hidden></p>
+    <a class="go" id="go" href="#" target="_blank" rel="noopener">前往官方 LINE 下單</a>
+    <button class="copy" type="button" id="copy">複製訂單內容</button>
+    <p class="status" id="status" role="status"></p>
+    <p class="help">按下按鈕會開啟官方 LINE，訂單內容已自動填好，按傳送即可，專人會為你確認付款與出貨。如果沒有開啟 LINE，請按「複製訂單內容」，再搜尋 LINE ID <b class="en">@809cjzvh</b> 加入好友後貼上傳送。</p>
+  </div>
+</div>
+
+<script>
+(function(){
+'use strict';
+var DATA={{data}};
+var LINE_ID='@809cjzvh', FREE=2000;
+var PROMO_CATS=['single-origin','blend'], TIERS=[{min:5,rate:0.7},{min:3,rate:0.8}];
+var WHOLESALE='<div class="ws"><p class="ws-h">耳掛批發價<span>適用 $50 耳掛（每包 10g），口味可自選搭配</span></p>'+
+  '<table><thead><tr><th scope="col">訂購數量</th><th scope="col">每包價格</th></tr></thead><tbody>'+
+  '<tr><td>40 包以上</td><td>$25</td></tr><tr><td>200 包以上</td><td>$20</td></tr><tr><td>500 包以上</td><td>$18</td></tr>'+
+  '</tbody></table>'+
+  '<p class="ws-h" style="margin-top:18px">$80 耳掛優惠<span>D5 蜜桃協奏曲、D6 雙莓拼圖，可任選搭配</span></p>'+
+  '<table><thead><tr><th scope="col">訂購數量</th><th scope="col">價格</th></tr></thead><tbody>'+
+  '<tr><td>20 入任選</td><td>$1,000</td></tr>'+
+  '</tbody></table><p class="ws-n">批發訂購請直接透過官方 LINE <span class="en">@809cjzvh</span> 洽詢，由專人為你報價與安排出貨。</p></div>';
+var GROUPS=[['單品','Single Origin'],['常態豆單','Regular Beans'],['特調','House Blends'],['台灣','Taiwan'],['濾掛','Drip Bags'],['禮盒','Gift Set']];
+var $=function(id){return document.getElementById(id)};
+var NT=function(n){return '$'+Number(n).toLocaleString('en-US')};
+var esc=function(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})};
+var byId={};DATA.products.forEach(function(p){byId[p.id]=p});
+
+var cart={};
+try{cart=JSON.parse(localStorage.getItem('pk-simple-cart')||'{}')||{}}catch(e){cart={}}
+Object.keys(cart).forEach(function(k){if(!byId[k]||!(cart[k]>0))delete cart[k]});
+function save(){try{localStorage.setItem('pk-simple-cart',JSON.stringify(cart))}catch(e){}}
+
+$('month').textContent=DATA.month_label;
+
+function control(p){
+  var q=cart[p.id]||0;
+  return q?'<div class="step"><button type="button" data-d="-1" data-id="'+p.id+'" aria-label="減少 '+esc(p.name)+'">−</button><output aria-live="polite">'+q+'</output><button type="button" data-d="1" data-id="'+p.id+'" aria-label="增加 '+esc(p.name)+'">+</button></div>'
+          :'<button class="add" type="button" data-d="1" data-id="'+p.id+'">加入</button>';
+}
+function renderList(){
+  $('list').innerHTML=GROUPS.map(function(g){
+    var items=DATA.products.filter(function(p){return p.series===g[0]&&p.available!==false});
+    if(!items.length)return '';
+    return '<section class="group"'+(g[0]==='濾掛'?' id="drip"':'')+'><h2>'+g[0]+(g[0]==='特調'?'配方':'')+'<small>'+g[1]+'</small></h2>'+(g[0]==='濾掛'?WHOLESALE:'')+items.map(function(p){
+      var sub=p.category==='blend'?(p.roast||''):p.origin;
+      var meta=[p.category==='blend'?'':p.process,p.category!=='blend'?p.roast:'',p.note].filter(Boolean).join('．');
+      return '<div class="item"><span class="code">'+esc(p.code)+'</span><div class="body"><p class="name"><small>'+esc(sub)+'</small>'+esc(p.name)+'</p>'+
+        (meta?'<p class="meta">'+esc(meta)+'</p>':'')+(p.name_en?'<p class="meta en">'+esc(p.name_en)+'</p>':'')+
+        ((p.flavors||[]).length?'<div class="flv">'+p.flavors.map(function(f){return '<span>'+esc(f)+'</span>'}).join('')+'</div>':'')+
+        '</div><div class="right"><span class="price">'+NT(p.price)+'<small>／'+esc(p.unit)+'</small></span>'+(p.drip?'<span class="dp">耳掛 <b>'+NT(p.drip)+'</b>／包</span>':'')+'<span data-slot="'+p.id+'">'+control(p)+'</span></div></div>';
+    }).join('')+'</section>';
+  }).join('');
+}
+function amt(p,q){var b=p.bundle;if(b&&b.qty>1)return Math.floor(q/b.qty)*b.price+(q%b.qty)*p.price;return p.price*q}
+function deal(p,q){return p.bundle&&q>=p.bundle.qty?'（'+p.note+'）':''}
+function totals(){
+  var sub=0,eq=0,es=0,lines=[];
+  Object.keys(cart).forEach(function(id){var p=byId[id],q=cart[id],a=amt(p,q);sub+=a;if(PROMO_CATS.indexOf(p.category)>-1){eq+=q;es+=a}lines.push({p:p,q:q,a:a})});
+  lines.sort(function(a,b){return DATA.products.indexOf(a.p)-DATA.products.indexOf(b.p)});
+  var rate=1;for(var i=0;i<TIERS.length;i++)if(eq>=TIERS[i].min){rate=TIERS[i].rate;break}
+  var disc=Math.round(es*(1-rate)),total=sub-disc,count=lines.reduce(function(s,l){return s+l.q},0);
+  var next='';if(eq>0)for(var j=TIERS.length-1;j>=0;j--)if(eq<TIERS[j].min){next='再加 '+(TIERS[j].min-eq)+' 件咖啡豆享 '+(TIERS[j].rate*10)+' 折';break}
+  return {lines:lines,sub:sub,disc:disc,rate:rate,total:total,count:count,next:next};
+}
+function shipInfo(t){
+  var r=document.querySelector('input[name=ship]:checked');
+  var kind=r?r.dataset.kind:'711',fee=r?parseInt(r.dataset.fee,10):0,free=t.total>=FREE;
+  return {r:r,kind:kind,label:r?r.value:'',base:fee,fee:free?0:fee,free:free};
+}
+function val(id){return $(id).value.trim()}
+function checkForm(){
+  var s=shipInfo(totals()),need=[['f-name','姓名'],['f-tel','電話'],s.kind==='post'?['f-addr','收件地址']:['f-store','取件門市']],miss=[];
+  ['f-name','f-tel','f-store','f-addr'].forEach(function(id){$(id).closest('.fld').classList.remove('bad')});
+  need.forEach(function(n){if(!val(n[0])){miss.push(n);$(n[0]).closest('.fld').classList.add('bad')}});
+  if(miss.length){$('err').hidden=false;$('err').textContent='請填寫：'+miss.map(function(n){return n[1]}).join('、');$(miss[0][0]).focus();return false}
+  $('err').hidden=true;return true;
+}
+function orderText(t){
+  var s=shipInfo(t),memo=$('memo').value.trim();
+  return '您好，我想訂購：\n'+t.lines.map(function(l){return l.p.code+' '+l.p.name+'（'+l.p.unit+'）× '+l.q+' = '+NT(l.a)+deal(l.p,l.q)}).join('\n')+
+    '\n\n商品小計 '+NT(t.sub)+(t.disc?'\n多件優惠（'+(t.rate*10)+' 折）−'+NT(t.disc)+'\n折後金額 '+NT(t.total):'')+
+    '\n運費 '+NT(s.base)+(s.free?'\n滿 '+NT(FREE)+' 免運 −'+NT(s.base):'')+'\n應付金額 '+NT(t.total+s.fee)+
+    '\n\n配送方式：'+s.label+'\n姓名：'+val('f-name')+'\n電話：'+val('f-tel')+
+    (s.kind==='post'?'\n收件地址：'+val('f-addr'):'\n取件門市：'+val('f-store'))+(memo?'\n備註：'+memo:'');
+}
+function update(){
+  var t=totals();
+  $('bar-total').textContent=NT(t.total);
+  $('bar-count').textContent=t.count?('共 '+t.count+' 件'+(t.disc?'．已折 '+NT(t.disc):'')+(t.total>=FREE?'．免運':'．再 '+NT(FREE-t.total)+' 免運')):'尚未選購';
+  $('open').disabled=!t.count;
+  if(!$('sheet').hidden){
+    if(!t.count){closeSheet();return}
+    $('lines').innerHTML=t.lines.map(function(l){return '<div class="line"><p class="ln">'+esc(l.p.code+' '+l.p.name)+'<small>'+NT(l.p.price)+'／'+esc(l.p.unit)+(l.p.bundle?'．'+esc(l.p.note):'')+'</small></p><div class="lr"><span data-slot="'+l.p.id+'">'+control(l.p)+'</span><span class="price">'+NT(l.a)+'</span></div></div>'}).join('');
+    var s=shipInfo(t);$('w-store').hidden=s.kind==='post';$('w-addr').hidden=s.kind!=='post';
+    $('rows').innerHTML='<div class="row"><span>商品小計</span><span class="v">'+NT(t.sub)+'</span></div>'+
+      (t.disc?'<div class="row hl"><span>多件優惠（'+(t.rate*10)+' 折）</span><span class="v">−'+NT(t.disc)+'</span></div>':'')+
+      '<div class="row"><span>運費（'+(s.kind==='post'?'郵局宅配':'7-11 店到店')+'）</span><span class="v">'+NT(s.base)+'</span></div>'+
+      (s.free?'<div class="row hl"><span>滿 '+NT(FREE)+' 免運</span><span class="v">−'+NT(s.base)+'</span></div>':'')+
+      '<div class="row total"><span>應付金額</span><span class="v">'+NT(t.total+s.fee)+'</span></div>'+
+      (t.total<FREE?'<p class="tip">再買 '+NT(FREE-t.total)+' 即享免運</p>':'')+(t.next?'<p class="tip">'+t.next+'</p>':'');
+    var txt=orderText(t);
+    $('go').href='https://line.me/R/oaMessage/'+encodeURIComponent(LINE_ID)+'/?'+encodeURIComponent(txt);
+    var ta=$('ordertext');if(ta)ta.value=txt;
+  }
+}
+function setQty(id,d){
+  cart[id]=Math.max(0,Math.min(99,(cart[id]||0)+d));if(!cart[id])delete cart[id];save();
+  document.querySelectorAll('[data-slot="'+id+'"]').forEach(function(s){s.innerHTML=control(byId[id])});
+  update();
+}
+document.addEventListener('click',function(e){var b=e.target.closest('[data-d]');if(b)setQty(b.dataset.id,parseInt(b.dataset.d,10))});
+var lastFocus=null;
+function openSheet(){lastFocus=document.activeElement;$('sheet').hidden=false;document.body.style.overflow='hidden';$('status').textContent='';update();$('close').focus()}
+function closeSheet(){$('sheet').hidden=true;document.body.style.overflow='';if(lastFocus)lastFocus.focus()}
+$('open').addEventListener('click',openSheet);
+$('close').addEventListener('click',closeSheet);
+$('sheet').addEventListener('click',function(e){if(e.target===this)closeSheet()});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!$('sheet').hidden)closeSheet()});
+$('sheet').addEventListener('change',update);
+$('memo').addEventListener('input',update);
+['f-name','f-tel','f-store','f-addr'].forEach(function(id){$(id).addEventListener('input',function(){if(val(id))$(id).closest('.fld').classList.remove('bad');if(!$('err').hidden&&!document.querySelector('.fld.bad'))$('err').hidden=true;update()})});
+$('go').addEventListener('click',function(e){if(!checkForm())e.preventDefault()});
+$('copy').addEventListener('click',function(){
+  if(!checkForm())return;
+  var txt=orderText(totals());
+  var ok=function(){$('status').textContent='已複製訂單內容，請到官方 LINE @809cjzvh 貼上傳送。'};
+  var fb=function(){var ta=$('ordertext');if(!ta){ta=document.createElement('textarea');ta.id='ordertext';ta.readOnly=true;$('status').after(ta)}ta.value=txt;ta.focus();ta.select();$('status').textContent='無法自動複製，訂單內容已選取，請手動複製。'};
+  try{navigator.clipboard.writeText(txt).then(ok,fb)}catch(e){fb()}
+});
+renderList();update();
+})();
+</script>

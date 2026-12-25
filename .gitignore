@@ -1,0 +1,7 @@
+piece-kapi-simple/preview.html
+piece-kapi-simple/shots/
+__pycache__/
+.DS_Store
+*.zip
+.env
+.env.*

@@ -1,0 +1,32 @@
+{
+ "name": "Piece kapi 匹斯咖啡",
+ "city": "台南",
+ "address": "",
+ "phone": "",
+ "email": "",
+ "hours": [],
+ "hours_note": "",
+ "line_url": "https://line.me/R/ti/p/%40809cjzvh",
+ "line_id": "@809cjzvh",
+ "instagram_url": "",
+ "facebook_url": "",
+ "google_maps_url": "",
+ "closed_days": {
+  "2026-12": [
+   6,
+   7,
+   13,
+   14,
+   20,
+   21,
+   27,
+   28
+  ]
+ },
+ "shipping_methods": [
+  "7-11 店到店（貨到付款）",
+  "郵局宅配"
+ ],
+ "free_shipping_threshold": 2000,
+ "shipping_note": "官方 LINE 專人服務．7-11 店到店貨到付款或郵局宅配．消費滿 $2,000 免運費"
+}

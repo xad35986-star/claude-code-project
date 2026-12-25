@@ -1,0 +1,28 @@
+<!--meta {"title":"購物車｜Piece kapi 匹斯咖啡","desc":"Piece kapi 匹斯咖啡購物車與訂購單。","nav":"","noindex":true}-->
+<div class="wrap">
+  <header class="page-hero" style="padding-bottom:var(--s4)">
+    <span class="label">Cart</span>
+    <h1>購物車</h1>
+  </header>
+  <div class="cart">
+    <div class="cart-main" data-cart></div>
+    <aside class="summary" data-summary hidden aria-label="訂單摘要"></aside>
+      <div class="order-form" id="order" data-order-wrap hidden>
+        <h2 style="font-size:1.4rem;font-weight:400;margin-bottom:8px">透過官方 LINE 下單</h2>
+        <p class="form-note" style="margin-bottom:var(--s3)">選好配送方式後按下方按鈕，訂單內容會自動帶入官方 LINE <span class="en">@809cjzvh</span>，由專人為你確認訂單、運費與付款。</p>
+        <div class="form" id="line-order">
+          <div class="field full"><span class="label-zh" id="o-ship-l">配送方式</span>
+            <fieldset aria-labelledby="o-ship-l" data-ship-opts></fieldset>
+          </div>
+          <div class="field full"><label for="o-note">備註（選填）</label><textarea id="o-note" placeholder="例如：希望收到的日期"></textarea></div>
+          <div class="full line-actions">
+            <a class="btn" id="line-go" href="#" target="_blank" rel="noopener">前往官方 LINE 下單</a>
+            <button class="btn ghost" type="button" id="line-copy">複製訂單內容</button>
+          </div>
+          <p class="form-note full">如果按鈕沒有開啟 LINE，請先按「複製訂單內容」，再搜尋 LINE ID <b class="en">@809cjzvh</b> 加入好友，把內容貼上傳送即可。</p>
+          <p class="form-status full" role="status"></p>
+          <textarea id="line-text" class="sr-only" readonly tabindex="-1" aria-hidden="true"></textarea>
+        </div>
+      </div>
+  </div>
+</div>

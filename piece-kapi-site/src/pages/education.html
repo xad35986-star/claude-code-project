@@ -1,0 +1,57 @@
+<!--meta {"title":"咖啡課程｜Piece kapi 匹斯咖啡","desc":"Piece kapi 匹斯咖啡咖啡課程：手沖咖啡沖煮、Espresso 義式咖啡、飲品調製課程，以及咖啡處理法與烘焙度知識分享。","nav":"education"}-->
+<div class="wrap">
+  <header class="page-hero">
+    <span class="label">Education</span>
+    <h1>咖啡課程</h1>
+    <p>從認識一支豆子，到沖出、做出一杯咖啡。</p>
+  </header>
+</div>
+
+<section class="section" style="padding-top:0" aria-labelledby="courses">
+  <div class="wrap">
+    <h2 id="courses" class="sr-only">課程</h2>
+    <div class="grid-products three">
+      <div class="card"><div class="ph r-4-5"><img data-photo src="assets/photos/course-brew.jpg" alt="手沖咖啡課程" loading="lazy"><span class="ph-note"><b>Photo</b>手沖課程｜4:5，course-brew.jpg</span></div><span class="origin">Brewing</span><h3>咖啡沖煮課程</h3><p class="flv">課程內容、時數、費用與開課日期 <span class="pending">待提供</span></p></div>
+      <div class="card"><div class="ph r-4-5"><img data-photo src="assets/photos/course-espresso.jpg" alt="義式咖啡課程" loading="lazy"><span class="ph-note"><b>Photo</b>義式課程｜4:5，course-espresso.jpg</span></div><span class="origin">Espresso</span><h3>Espresso 義式咖啡課程</h3><p class="flv">課程內容、時數、費用與開課日期 <span class="pending">待提供</span></p></div>
+      <div class="card"><div class="ph r-4-5"><img data-photo src="assets/photos/course-drinks.jpg" alt="飲品調製課程" loading="lazy"><span class="ph-note"><b>Photo</b>飲品課程｜4:5，course-drinks.jpg</span></div><span class="origin">Beverage</span><h3>飲品調製課程</h3><p class="flv">課程內容、時數、費用與開課日期 <span class="pending">待提供</span></p></div>
+    </div>
+  </div>
+</section>
+
+<section class="section cream" aria-labelledby="notes">
+  <div class="wrap">
+    <div class="sec-head"><span class="label">Coffee Notes</span><h2 id="notes">咖啡知識：看懂豆單上的處理法</h2></div>
+    <dl class="glossary">
+      <div><dt>水洗 Washed</dt><dd>去除果皮與果肉後，經發酵與水洗去掉果膠再乾燥。風味通常乾淨明亮，酸質清楚。</dd></div>
+      <div><dt>日曬 Natural</dt><dd>整顆咖啡果實直接曝曬乾燥，豆子在果實中吸收糖分與香氣。風味常帶濃郁的莓果與熱帶水果甜感。</dd></div>
+      <div><dt>蜜處理 Honey</dt><dd>去皮後保留部分果膠一起乾燥，依保留多寡與乾燥方式分為黃蜜、紅蜜等。甜感與口感介於水洗和日曬之間。</dd></div>
+      <div><dt>厭氧發酵 Anaerobic</dt><dd>在密封、缺氧的環境下發酵，例如以二氧化碳加壓的處理方式。常帶來鮮明、獨特的發酵香氣。</dd></div>
+      <div><dt>酵素處理 Enzyme</dt><dd>在發酵過程加入酵素或特定菌種，調整並強化風味表現。</dd></div>
+      <div><dt>濕刨法 Wet-hulled</dt><dd>印尼蘇門答臘常見的處理法，在含水量仍高時脫去種殼。風味常帶草本、木質與厚實的醇度。</dd></div>
+    </dl>
+    <div class="sec-head" style="margin-top:var(--s6)"><span class="label">Roast Level</span><h2>烘焙度</h2></div>
+    <div class="kv">
+      <div><span class="label">Light</span><h3>淺焙</h3><p>保留較多產地特色，常見花香、柑橘與明亮果酸。</p></div>
+      <div><span class="label">Medium</span><h3>中焙</h3><p>酸甜平衡，焦糖化的甜感開始出現。</p></div>
+      <div><span class="label">Medium Dark — Dark</span><h3>中深焙・深焙</h3><p>酸度降低，帶出焦糖、可可與堅果，醇厚飽滿。</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="signup" aria-labelledby="edu-form">
+  <div class="wrap cols">
+    <div class="c-a"><span class="label">Sign Up</span><h2 id="edu-form" style="font-size:clamp(1.6rem,3vw,2.2rem);font-weight:300;margin-top:16px">課程詢問</h2><p class="muted" style="margin-top:16px">想上哪一門課？留下資料，開課時通知你。</p></div>
+    <div class="c-b">
+      <form class="form" name="course" method="POST" data-netlify="true" netlify-honeypot="company_website" data-success="已收到你的課程詢問，我們會再與你聯絡。">
+        <input type="hidden" name="form-name" value="course">
+        <p class="sr-only"><label>請勿填寫 <input name="company_website"></label></p>
+        <div class="field"><label for="c-name">姓名<span class="req">*</span></label><input id="c-name" name="name" required autocomplete="name"></div>
+        <div class="field"><label for="c-phone">電話<span class="req">*</span></label><input id="c-phone" name="phone" type="tel" required autocomplete="tel"></div>
+        <div class="field full"><label for="c-course">想上的課程</label><select id="c-course" name="course"><option>咖啡沖煮課程</option><option>Espresso 義式咖啡課程</option><option>飲品調製課程</option><option>還不確定</option></select></div>
+        <div class="field full"><label for="c-msg">想問的問題</label><textarea id="c-msg" name="message"></textarea></div>
+        <div class="full"><button class="btn" type="submit">送出詢問</button></div>
+        <p class="form-status" role="status"></p>
+      </form>
+    </div>
+  </div>
+</section>

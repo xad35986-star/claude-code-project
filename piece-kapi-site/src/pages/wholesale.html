@@ -1,0 +1,62 @@
+<!--meta {"title":"咖啡豆供應｜Piece kapi 匹斯咖啡","desc":"Piece kapi 匹斯咖啡提供咖啡店、餐廳與辦公室商業用咖啡豆供應，以及客製化配方。歡迎填寫試豆申請。","nav":"wholesale"}-->
+<div class="wrap">
+  <header class="page-hero">
+    <span class="label">Wholesale</span>
+    <h1>商業咖啡豆供應</h1>
+    <p>為咖啡店、餐廳、甜點店與辦公室提供穩定品質的商業用咖啡豆，也能依你的菜單、設備與客群，規劃專屬的客製化配方。</p>
+  </header>
+</div>
+
+<section class="section" style="padding-top:0" aria-labelledby="ws-services">
+  <div class="wrap">
+    <h2 id="ws-services" class="sr-only">服務項目</h2>
+    <div class="kv">
+      <div><span class="label">Supply</span><h3>商業用咖啡豆</h3><p>穩定供應義式與手沖用豆，杯測把關、新鮮烘焙，並經去石與色選處理。</p></div>
+      <div><span class="label">Custom Blend</span><h3>客製化配方</h3><p>依你想呈現的風味、出杯方式與預算，調整配方與烘焙度，做出店裡專屬的味道。</p></div>
+      <div><span class="label">Partnership</span><h3>咖啡店合作方案</h3><p>從選豆、試豆到穩定叫貨，一起規劃適合你的合作方式。</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="section cream" aria-labelledby="ws-flow">
+  <div class="wrap">
+    <div class="sec-head"><span class="label">How it works</span><h2 id="ws-flow">合作流程</h2></div>
+    <div class="process">
+      <div class="step"><span class="n">01</span><h3>填寫試豆申請</h3><p>告訴我們你的店型、出杯方式與想要的風味。</p></div>
+      <div class="step"><span class="n">02</span><h3>討論與試豆</h3><p>我們會與你聯絡，依需求安排試豆。</p></div>
+      <div class="step"><span class="n">03</span><h3>確認方案與穩定供應</h3><p>確認用豆、配方與叫貨方式後開始供應。</p></div>
+    </div>
+    <div class="pending-box" style="margin-top:var(--s4)"><h3>合作方案細節</h3>批發價格、最低訂購量、配送方式與試豆規則<span class="pending" style="margin-left:8px">待提供</span></div>
+  </div>
+</section>
+
+<section class="section" id="apply" aria-labelledby="ws-form">
+  <div class="wrap cols">
+    <div class="c-a"><span class="label">Sample Request</span><h2 id="ws-form" style="font-size:clamp(1.6rem,3vw,2.2rem);font-weight:300;margin-top:16px">試豆申請</h2><p class="muted" style="margin-top:16px">送出後我們會與你聯絡，安排後續的試豆與討論。</p></div>
+    <div class="c-b">
+      <form class="form" name="wholesale" method="POST" data-netlify="true" netlify-honeypot="company_website" data-success="試豆申請已送出，我們會盡快與你聯絡。">
+        <input type="hidden" name="form-name" value="wholesale">
+        <p class="sr-only"><label>請勿填寫 <input name="company_website"></label></p>
+        <div class="field"><label for="w-shop">店名／公司名稱<span class="req">*</span></label><input id="w-shop" name="business" required autocomplete="organization"></div>
+        <div class="field"><label for="w-name">聯絡人<span class="req">*</span></label><input id="w-name" name="name" required autocomplete="name"></div>
+        <div class="field"><label for="w-phone">電話<span class="req">*</span></label><input id="w-phone" name="phone" type="tel" required autocomplete="tel"></div>
+        <div class="field"><label for="w-email">Email</label><input id="w-email" name="email" type="email" autocomplete="email"></div>
+        <div class="field"><label for="w-type">店型</label><select id="w-type" name="business_type"><option value="">請選擇</option><option>咖啡店</option><option>餐廳</option><option>甜點／烘焙坊</option><option>辦公室／企業</option><option>其他</option></select></div>
+        <div class="field"><label for="w-city">所在縣市</label><input id="w-city" name="city"></div>
+        <div class="field full"><span class="label-zh" id="w-need-l">需求（可複選）</span>
+          <fieldset aria-labelledby="w-need-l">
+            <label class="choice"><input type="checkbox" name="needs" value="義式用豆"> 義式用豆</label>
+            <label class="choice"><input type="checkbox" name="needs" value="手沖用豆"> 手沖用豆</label>
+            <label class="choice"><input type="checkbox" name="needs" value="客製化配方"> 客製化配方</label>
+            <label class="choice"><input type="checkbox" name="needs" value="濾掛咖啡"> 濾掛咖啡</label>
+          </fieldset>
+        </div>
+        <div class="field"><label for="w-vol">預估每月用量</label><input id="w-vol" name="monthly_volume" placeholder="例如：10 公斤"></div>
+        <div class="field"><label for="w-eq">使用設備</label><input id="w-eq" name="equipment" placeholder="例如：義式機、磨豆機型號"></div>
+        <div class="field full"><label for="w-msg">想要的風味或其他需求</label><textarea id="w-msg" name="message"></textarea></div>
+        <div class="full"><button class="btn" type="submit">送出試豆申請</button></div>
+        <p class="form-status" role="status"></p>
+      </form>
+    </div>
+  </div>
+</section>
