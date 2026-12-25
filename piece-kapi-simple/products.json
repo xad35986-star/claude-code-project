@@ -593,6 +593,29 @@
    "image": ""
   },
   {
+   "id": "drip-10",
+   "code": "D10",
+   "category": "drip-bag",
+   "series": "濾掛",
+   "origin": "匹斯獨家",
+   "name": "雲端漫步 藝妓特調",
+   "process": "特調",
+   "flavors": [
+    "柑橘",
+    "蜂蜜",
+    "薑花"
+   ],
+   "price": 100,
+   "unit": "包",
+   "note": "20 包 $1,800",
+   "bundle": {
+    "qty": 20,
+    "price": 1800
+   },
+   "available": true,
+   "image": ""
+  },
+  {
    "id": "drip-taiwan",
    "code": "DT",
    "category": "drip-bag",
