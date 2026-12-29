@@ -26,7 +26,7 @@
 - 程式位置：`template.html` 裡的 `LINE_ID='@809cjzvh'`
 
 ### 多件優惠
-- 只適用熟豆（單品、常態豆單、台灣）和特調配方豆，件數合併計算。
+- 只適用熟豆（每月單品、常態豆單、台灣產區）和特調配方豆，件數合併計算。
 - 三件 8 折、五件 7 折。
 - 耳掛和禮盒不適用。
 - 程式位置：`template.html` 裡的 `PROMO_CATS` 與 `TIERS`
@@ -47,11 +47,11 @@
 ### 豆單分區（依序）
 | 分區 | 編號 | 耳掛價 |
 |---|---|---|
-| 單品 Single Origin | 1–6 | $50 |
+| 每月單品 Monthly Single Origin | 1–6 | $50 |
 | 常態豆單 Regular Beans | A–E | $80 |
 | 常態豆單 Regular Beans | F | $50 |
 | 特調配方 House Blends | G–J | $50 |
-| 台灣 Taiwan | K、L | 不顯示 |
+| 台灣產區 Taiwan | K、L | 不顯示 |
 | 濾掛 Drip Bags | D1–D9、DT | — |
 | 禮盒 Gift Set | G1、G2 | — |
 
