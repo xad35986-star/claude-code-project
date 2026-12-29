@@ -40,7 +40,16 @@ header{padding-block:32px 24px;display:flex;justify-content:space-between;align-
 .info{padding:16px 0;border-bottom:1px solid var(--line);display:grid;gap:4px;font-size:.88rem;color:var(--ink-2)}
 .info b{font-weight:500;color:var(--ink)}
 
-.group{margin-top:32px}
+.group{margin-top:32px;scroll-margin-top:64px}
+/* quick menu */
+.toc{position:sticky;top:0;z-index:15;background:var(--paper);border-bottom:1px solid var(--line);margin-inline:-16px;padding:8px 16px}
+.toc ul{list-style:none;margin:0;padding:0;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.toc ul::-webkit-scrollbar{display:none}
+.toc a{flex:none;display:inline-flex;align-items:center;gap:5px;height:36px;padding:0 14px;border:1px solid var(--line);border-radius:999px;background:var(--white);color:var(--ink);text-decoration:none;font-size:.9rem;white-space:nowrap}
+.toc a small{font-family:var(--f-en);font-size:.72rem;color:var(--muted)}
+.toc a[aria-current=true]{background:var(--ink);border-color:var(--ink);color:var(--white)}
+.toc a[aria-current=true] small{color:var(--cream)}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 .group h2{display:flex;justify-content:space-between;align-items:baseline;font-size:1.05rem;letter-spacing:.12em;padding-bottom:10px;border-bottom:1px solid var(--ink)}
 .group h2 small{font-family:var(--f-en);font-size:.7rem;letter-spacing:.18em;color:var(--brown);font-weight:500;text-transform:uppercase}
 .item{display:grid;grid-template-columns:28px 1fr auto;gap:4px 12px;padding:16px 0;border-bottom:1px solid var(--line);align-items:start}
@@ -143,6 +152,7 @@ footer{margin-top:48px;padding-top:20px;border-top:1px solid var(--line);font-si
     <p><b>耳掛批發</b>　$50 耳掛大量訂購享批發價、$80 耳掛 20 入任選 $1,000，口味可自選搭配，詳見下方「濾掛」區</p>
     <p><b>配送</b>　7-11 店到店貨到付款 $38、郵局宅配 $80，消費滿 $2,000 免運費（運費直接從總金額扣除）</p>
   </div>
+  <nav class="toc" aria-label="豆單目錄"><ul id="toc"></ul></nav>
   <main id="list"></main>
   <footer><span>© <span class="en">Piece kapi</span> 匹斯咖啡．台南</span><span class="en">Story / Piece of your day.</span></footer>
 </div>
@@ -196,7 +206,7 @@ var WHOLESALE='<div class="ws"><p class="ws-h">耳掛批發價<span>適用 $50 �
   '<table><thead><tr><th scope="col">訂購數量</th><th scope="col">價格</th></tr></thead><tbody>'+
   '<tr><td>20 入任選</td><td>$1,000</td></tr>'+
   '</tbody></table><p class="ws-n">批發訂購請直接透過官方 LINE <span class="en">@809cjzvh</span> 洽詢，由專人為你報價與安排出貨。</p></div>';
-var GROUPS=[['單品','Single Origin'],['常態豆單','Regular Beans'],['特調','House Blends'],['台灣','Taiwan'],['濾掛','Drip Bags'],['禮盒','Gift Set']];
+var GROUPS=[['單品','Single Origin','single'],['常態豆單','Regular Beans','regular'],['特調','House Blends','blend'],['台灣','Taiwan','taiwan'],['濾掛','Drip Bags','drip'],['禮盒','Gift Set','gift']];
 var $=function(id){return document.getElementById(id)};
 var NT=function(n){return '$'+Number(n).toLocaleString('en-US')};
 var esc=function(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})};
@@ -214,11 +224,25 @@ function control(p){
   return q?'<div class="step"><button type="button" data-d="-1" data-id="'+p.id+'" aria-label="減少 '+esc(p.name)+'">−</button><output aria-live="polite">'+q+'</output><button type="button" data-d="1" data-id="'+p.id+'" aria-label="增加 '+esc(p.name)+'">+</button></div>'
           :'<button class="add" type="button" data-d="1" data-id="'+p.id+'">加入</button>';
 }
+function renderToc(){
+  var gs=GROUPS.filter(function(g){return $(g[2])});
+  $('toc').innerHTML=gs.map(function(g){
+    var n=DATA.products.filter(function(p){return p.series===g[0]&&p.available!==false}).length;
+    return '<li><a href="#'+g[2]+'" data-go="'+g[2]+'">'+g[0]+(g[0]==='特調'?'配方':'')+'<small>'+n+'</small></a></li>'}).join('');
+  var links=$('toc').querySelectorAll('a');
+  function mark(id){links.forEach(function(a){var on=a.dataset.go===id;a.setAttribute('aria-current',on?'true':'false');if(on&&a.scrollIntoView){var u=$('toc'),l=a.offsetLeft-u.offsetLeft;if(l<u.scrollLeft||l+a.offsetWidth>u.scrollLeft+u.clientWidth)u.scrollTo({left:l-16,behavior:'smooth'})}})}
+  var still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  $('toc').addEventListener('click',function(e){var a=e.target.closest('a[data-go]');if(!a)return;e.preventDefault();
+    $(a.dataset.go).scrollIntoView({behavior:still?'auto':'smooth',block:'start'});mark(a.dataset.go)});
+  function spy(){var cur=gs[0][2];gs.forEach(function(g){if($(g[2]).getBoundingClientRect().top<120)cur=g[2]});
+    if(innerHeight+scrollY>=document.documentElement.scrollHeight-4)cur=gs[gs.length-1][2];mark(cur)}
+  var tick=0;addEventListener('scroll',function(){if(!tick){tick=1;requestAnimationFrame(function(){tick=0;spy()})}},{passive:true});spy();
+}
 function renderList(){
   $('list').innerHTML=GROUPS.map(function(g){
     var items=DATA.products.filter(function(p){return p.series===g[0]&&p.available!==false});
     if(!items.length)return '';
-    return '<section class="group"'+(g[0]==='濾掛'?' id="drip"':'')+'><h2>'+g[0]+(g[0]==='特調'?'配方':'')+'<small>'+g[1]+'</small></h2>'+(g[0]==='濾掛'?WHOLESALE:'')+items.map(function(p){
+    return '<section class="group" id="'+g[2]+'"><h2>'+g[0]+(g[0]==='特調'?'配方':'')+'<small>'+g[1]+'</small></h2>'+(g[0]==='濾掛'?WHOLESALE:'')+items.map(function(p){
       var sub=p.category==='blend'?(p.roast||''):p.origin;
       var meta=[p.category==='blend'?'':p.process,p.category!=='blend'?p.roast:'',p.note].filter(Boolean).join('．');
       return '<div class="item"><span class="code">'+esc(p.code)+'</span><div class="body"><p class="name"><small>'+esc(sub)+'</small>'+esc(p.name)+'</p>'+
@@ -304,7 +328,7 @@ $('copy').addEventListener('click',function(){
   var fb=function(){var ta=$('ordertext');if(!ta){ta=document.createElement('textarea');ta.id='ordertext';ta.readOnly=true;$('status').after(ta)}ta.value=txt;ta.focus();ta.select();$('status').textContent='無法自動複製，訂單內容已選取，請手動複製。'};
   try{navigator.clipboard.writeText(txt).then(ok,fb)}catch(e){fb()}
 });
-renderList();update();
+renderList();renderToc();update();
 })();
 </script>
 
